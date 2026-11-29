@@ -1,6 +1,6 @@
-from rest_framework.exceptions import APIException
+from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
-from .models import User, UserManager
+from .models import User
 
 
 class RegisterUserSerializer(serializers.ModelSerializer):
@@ -12,8 +12,12 @@ class RegisterUserSerializer(serializers.ModelSerializer):
         model = User
         fields = ['email', 'password', 'password2']
 
+    def validate_password(self, value):
+        validate_password(value)
+        return value
+
     def validate(self, attrs):
-        if User.objects.filter(email=attrs['email']).exists():
+        if User.objects.filter(email__iexact=attrs['email']).exists():
             raise serializers.ValidationError({'email': 'Este email já está cadastrado.'})
         
         if attrs['password'] != attrs['password2']:

@@ -4,5 +4,5 @@ from .serializers import RegisterUserSerializer
 from .models import User
 
 class RegisterUserView(CreateAPIView):
-    queryset = User
+    queryset = User.objects.all()
     serializer_class = RegisterUserSerializer
