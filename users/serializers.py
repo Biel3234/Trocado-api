@@ -31,3 +31,10 @@ class RegisterUserSerializer(serializers.ModelSerializer):
         
             
         return User.objects.create_user(email=email, password=password)
+
+
+class MeUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['email']
+        read_only_fields = ['email']
