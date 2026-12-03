@@ -113,6 +113,10 @@ class Transaction(models.Model):
 
     class Meta:
         ordering = ['-date', '-created_at']
+        indexes = [models.Index(
+                fields=['user', 'date'],
+                name='transaction_user_date_idx',
+            ),]
         constraints = [
             models.CheckConstraint(
                 condition=models.Q(amount__gt=0),
