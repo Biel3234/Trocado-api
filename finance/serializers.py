@@ -1,27 +1,29 @@
 from rest_framework import serializers
+
 from .models import Account
+
 
 class AccountSerializer(serializers.ModelSerializer):
     class Meta:
         model = Account
         fields = [
-                  'id', 
-                  'user', 
-                  'name', 
-                  'type', 
-                  'initial_balance', 
-                  'description',
-                  'is_active',
-                  'created_at',
-                  'updated_at',
-                ]
+            'id',
+            'user',
+            'name',
+            'type',
+            'initial_balance',
+            'description',
+            'is_active',
+            'created_at',
+            'updated_at',
+        ]
         read_only_fields = [
-                            'id', 
-                            'user', 
-                            'is_active', 
-                            'created_at', 
-                            'updated_at'
-                        ]
+            'id',
+            'user',
+            'is_active',
+            'created_at',
+            'updated_at',
+        ]
 
     def validate_name(self, value):
         user = self.context['request'].user
