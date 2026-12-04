@@ -20,7 +20,6 @@ class AccountSerializer(serializers.ModelSerializer):
         read_only_fields = [
             'id',
             'user',
-            'is_active',
             'created_at',
             'updated_at',
         ]
