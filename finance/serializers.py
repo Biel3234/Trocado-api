@@ -24,6 +24,11 @@ class AccountSerializer(serializers.ModelSerializer):
             'updated_at',
         ]
 
+    def validate_is_active(self, value):
+        if self.instance:
+            return value
+        return True
+
     def validate_name(self, value):
         user = self.context['request'].user
         queryset = Account.objects.filter(user=user, name__iexact=value)
